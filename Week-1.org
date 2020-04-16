@@ -165,7 +165,9 @@ fn parse() -> Option<Instruction> {
         return Some(Instruction::Remove(
             matches.value_of("NUM")?.parse().unwrap(),
         ));
-    } 
+    }
+    
+    return None;
 }
 ```
 
