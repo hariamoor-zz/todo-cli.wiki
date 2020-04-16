@@ -69,7 +69,7 @@ fn parse() -> Instruction {
 
 But wait! What if the user inputs data that doesn't make sense? We won't know what to return! How can we *guarantee* the Rust compiler that we'll return ~Instruction~ in all cases? That's essentially what we're telling the compiler we'll do in that function header, right?
 
-In other words, we ask ourselves: what about error-conditions? What do good practices for error handling look like in Rust?
+In other words, we ask ourselves: what about error-conditions? How can we emulated good practices for error handling in Rust?
 
 By using the [[https://doc.rust-lang.org/beta/std/option/enum.Option.html][Option]] type, of course! The Rust standard library provides data types ~Result<T, E>~ and ~Option<T>~ (bonus: What do the ~T~ and ~E~ signify within each type declaration?)
 
