@@ -140,6 +140,39 @@ let matches = clap::App("todo-cli")
 
 The ~modify~ and ~print~ operations are left as an exercise to the reader.
 
+Finally, we address the logic required to query ~matches~ and return our ~Instruction~. Fortunately, this is the most intuitive part: we need only a branch (an if-statement) for each enumerated case of ~Instruction~.
+
+```rust
+fn parse() -> Option<Instruction> {
+    let matches = clap::App("todo-cli")
+    .subcommand(
+        SubCommand::with_name("add")
+            .arg("NEW")
+            .required(true)
+            .takes_value(true)
+            .help("Add to task")
+    )
+    .subcommand(
+        SubCommand::with_name("rm")
+            .arg("NUM")
+            .required(true)
+            .takes_value(true)
+            .help("Remove task")
+    )
+    .get_matches();
+
+    if let Some(matches) = matches.subcommand_matches("add") {
+        return Some(Instruction::Add(matches.value_of("NEW")?.to_string()));
+    } else if let Some(matches) = matches.subcommand_matches("rm") {
+        return Some(Instruction::Remove(
+            matches.value_of("NUM")?.parse().unwrap(),
+        ));
+    } 
+}
+```
+
+The above code is a complete parser the ~add~ and ~rm~ options; extending it to support ~modify~ and ~print~ is left as an exercise to the reader.
+
 *** Aside: Macros in Rust
 
 Rust is blessed with [[https://doc.rust-lang.org/1.7.0/book/macros.html][an extremely powerful macro system]]. It's not only Turing-complete (theoretically just as powerful as Rust itself), but also /hygienic/; the compiler can make the guarantee that there is no accidental capture of identifiers in macro expansion.
@@ -147,3 +180,15 @@ Rust is blessed with [[https://doc.rust-lang.org/1.7.0/book/macros.html][an extr
 This is a common reason why metaprogramming in C++ is under-utilized - it's not hygienic, and is in fact rather unsafe. The Rust community, however, prides itself both on high-quality metaprogramming primitives and learning from the flaws in other languages. For this reason, we can safely use macros to our hearts' content (at least until the build times get overwhelming).
 
 A finalized CLI parser for todo-cli, written using the ~clap::clap_app~ macro provided in clap-rs, is supplied [[https://github.com/hariamoor/todo-cli/blob/b574ad84b5bae1a4c9ebce3780972884339e7cb0/src/main.rs#L27-L46][here]].
+
+** Step 3: Testing
+
+Generally, it is a good practice to supply unit-tests using Rust's [[automated testing support][https://doc.rust-lang.org/book/ch11-00-testing.html]]. However, ~parse~ should not need this because most of its behavior is produced directly from the clap-rs documentation. Nonetheless, we will be writing automated tests in Week 2.
+
+** Reflections
+
+In this week's tutorial, we learned about Rust's design principles and type system. We know now that Rust's core values include safety, performance, and ergonomics above all else.
+
+Why did the open-source community decide that this was a necessity when they built Rust? What makes it a competitive language relative to its predecessors?
+
+For that matter, who /are/ Rust's predecessors? Some would consider the target runtime and argue that Rust was designed as a safer version of C, while others would consider the type system and argue that it's supposed to be a faster Haskell. A third subset might even see Rust as a successor to Python or JavaScript. Are any of them /objectively/ right or wrong? Or will Rust continue to defy our attempts to classify it as the successor to any one particular language?
