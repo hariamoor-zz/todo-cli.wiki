@@ -57,8 +57,6 @@ pub enum Instruction {
 
 The ~usize~ type is a numeric value that can be used to index array-based data structures in Rust. We can assume for sake of simplicity that we'll be using an array as the data store for our task records, so this is sufficient for now.
 
-NOTE: Rust ~enum~s aren't like the equivalent in C-based langauges. In fact, ~enum~ is classified as a [[sum type][https://en.wikipedia.org/wiki/Tagged_union]] in Rust. In other words, each of its states can be written to wrap one or many data types of their own.
-
 Now, we need a function that can read command-line parameters and return the appropriate instruction. We design ~parse~ with the following function header:
 
 ```rust
