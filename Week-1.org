@@ -1,4 +1,4 @@
-* Week 1 - Building a CLI Parser
+* Building a CLI Parser
 
 This week, we'll get started on our command-line interface. This is the app's "frontend", or, more precisely, the user-level component - a user of todo-cli would use terminal to interact with the application.
 
