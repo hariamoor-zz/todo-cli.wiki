@@ -181,7 +181,7 @@ A finalized CLI parser for todo-cli, written using the ~clap::clap_app~ macro pr
 
 ** Step 3: Testing
 
-Generally, it is a good practice to supply unit-tests using Rust's [[automated testing support][https://doc.rust-lang.org/book/ch11-00-testing.html]]. However, ~parse~ should not need this because most of its behavior is produced directly from the clap-rs documentation. Nonetheless, we will be writing automated tests in Week 2.
+Generally, it is a good practice to supply unit-tests using Rust's [[https://doc.rust-lang.org/book/ch11-00-testing.html][automated testing support]]. However, ~parse~ should not need this because most of its behavior is produced directly from the clap-rs documentation. Nonetheless, we will be writing automated tests in Week 2.
 
 ** Reflections
 
