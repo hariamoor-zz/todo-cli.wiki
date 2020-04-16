@@ -1,0 +1,27 @@
+* Week 1 - Building a CLI in Rust
+
+This week, we'll get started on our command-line interface. This is the app's "frontend", or, more precisely, the user-level component - a user of todo-cli would use terminal to interact with the application.
+
+** Why not a web app?
+
+The /canonical/ design pattern for such an app would involve a client-side, or "frontend", designed to run in the browser, usually in JavaScript. This frontend would interact with a server-side component, a "backend", such that the backend queries, indexes, and modifies the application state at web request (generally through HTTP(s)) by the frontend.
+
+Nonetheless, one of the founding principles of Rust is that of "[[https:blog.rust-lang.org/2015/05/11/traits.html][zero-cost abstraction]]". In principle, our software should satisfy the following:
+
+- If it does not use a certain abstraction provided in the Rust community, then it shouldn't pay for that layer of abstraction with additional design complexity or performance degradation
+- If it does use some such abstraction, then it should not be possible to write idiomatic Rust that outperforms it in the general case
+
+In a similar vein, Rust values "[[https:en.wikipedia.org/wiki/KISS_principle][the KISS principle]]"; the simpler we keep our application, the less we'd have to worry about when/if we're directly responsible for its UX.
+
+The command line provides a simple, extensible, and ubiquitous interface for user-interaction; it is therefore sufficient for todo-cli.
+
+** Requirements
+
+As stated, we assume familiarity with [[https://doc.rust-lang.org/cargo/][Cargo]], Rust's official package manager, and [[Rustup][https://rustup.rs/]], its official toolchain installer.
+
+Any assistance in this matter can be directed to the maintainer(s). The Rust team provides [[https://doc.rust-lang.org/beta/][an excellent documentation system]], in any case, so this is hopefully not a problem.
+
+** Managing Application State
+
+The first thing to do is to design how our application will store data, i.e. in memory and on disk. The former is, by far, the easier problem to address - we consider the latter in Week 2.
+
