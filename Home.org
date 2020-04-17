@@ -1,0 +1,3 @@
+Welcome to the todo-cli wiki!
+
+Here, we will track the work we did each week in separate articles.
