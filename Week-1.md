@@ -6,7 +6,7 @@ This week, we'll get started on our command-line interface. This is the app's "f
 
 A design pattern for such an app would involve a client-side, or "frontend", designed to run in the browser, usually in JavaScript. This frontend would interact with a server-side component, a "backend", such that the backend queries, indexes, and modifies the application state in response to web requests (generally through HTTP(s)) from the frontend.
 
-This project pursues a CLI instead for a simple reason: web servers are difficult to start writing in a programming language, particularly a new one. Furthermore, the user experience is not too degraded (especially if the user enjoys the commandline).
+This project pursues a CLI instead for a simple reason: web servers are difficult to start writing in a programming language, particularly a new one. Furthermore, the user experience is not too degraded (especially if the user enjoys the commandline). If you'd like to read more on our inspirations in bringing up web apps at all: [this aside explains the analogy](General-Asides#3-tier-architectures).
 
 ## Requirements
 
@@ -170,4 +170,4 @@ Why did the open-source community decide that this was a necessity when they bui
 
 For that matter, who _are_ Rust's predecessors? Some would consider the target runtime and argue that Rust was designed as a safer version of C or C++, while others would consider the type system and argue that it's supposed to be a faster and more boardly usable Haskell. A third subset might even see Rust as a successor to Python or JavaScript. Are any of them _objectively_ right or wrong? Or will Rust continue to defy our attempts to classify it as the successor to any one particular language?
 
-Also, will this go a week without name-dropping catagory theory? How deeply nested will the asides be?
+Also, will this go a week without name-dropping catagory theory?

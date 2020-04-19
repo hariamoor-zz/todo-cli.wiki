@@ -44,13 +44,13 @@ Rustaceans with backgrounds in C-based languages can be quick to retort that `Op
 
 The `None` enumeration in Rust's `Option` type, on the other hand, is a very different notion. The idea is that, in these exceptional situations, you can either explicitly address the error case or, if the current function returns a type of the same enumeration, use the `?` operator to [propagate the errors up the call-stack](https://doc.rust-lang.org/edition-guide/rust-2018/error-handling-and-panics/the-question-mark-operator-for-easier-error-handling.html).
 
-#### Aside in the Aside: Zero Cost Abstractions
+## Aside: Zero Cost Abstractions
 
 Yay! We have a type. The issue, however, with types, is that they can be slower to manage after the code is compiled. After all, in C, bare pointers are tiny -- fitting in registers. But what about some `Option` thing? What's its size?
 
 Here, the Rust compiler has a trick up its sleave: if your type is like a pointer, rust will compile the matches against an `Option` to the nullity check that the good C programmer would've written.
 
-This is a general principle in Rust: a lot of safer and elegant parts of the code actually come at no runtime cost. The better example will be seen with traits in the upcoming weeks.
+This is a general principle in Rust: a lot of safer and elegant parts of the code actually come at no runtime cost.
 
 ## Aside: Bindings
 
@@ -65,3 +65,19 @@ For `enums`, these bindings are not irrefutable: the value being destructured mi
 The `if let` lets you conditionally bind variables to further aid managing `enum`s. This means, instead of only having `?` to boot errors further up the stack, you have `if let` to handle the error.
 
 There are other ways to pattern match against more complex enums too: you use [match](https://doc.rust-lang.org/book/ch18-01-all-the-places-for-patterns.html#match-arms).
+
+## Aside: Why Serde is Cool
+
+[Serde](https://docs.serde.rs/serde/index.html) markets itself as a framework for serialization and deserialization that leverages traits.
+
+<!-- TODO(hari): finish him! -->
+
+## Aside: Crates and Modules
+
+<!-- TODO(after skeletons): figure out where to link to this -->
+
+Crates are Rust packages. They encapsulate libraries and can be managed by `cargo`. This tutorial, too, like various applications, are also crates (but have a `main` function as a unique entry-point to run the application from).
+
+Crates contain modules. Depending on the programming languages you've known, you may recognize the term. Java has packages and C# and C++ have namespaces. These are logical bits of code (functions, structs, traits, types) that should live together. By default, in rust, each file is a module. `filename.rs` is the module `filename`. This means that to use code in a separate file, you need to just say `use crate::file;` to import the code in. `crate` is the keyword that means "the current crate I'm writing" when it appears after a `use`. Furthermore, to use external code (ie. clap and serde which we `cargo install`ed), you need an `extern crate name` so you can `use name::module;`.
+
+The specifics, of which there are many, are described in [the Rust book](https://doc.rust-lang.org/book/ch07-01-packages-and-crates.html).
