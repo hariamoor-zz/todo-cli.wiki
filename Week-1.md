@@ -4,7 +4,7 @@ This week, we'll get started on our command-line interface. This is the app's "f
 
 ## Why not a web app?
 
-A design pattern for such an app would involve a client-side, or "frontend", designed to run in the browser, usually in JavaScript. This frontend would interact with a server-side component, a "backend", such that the backend queries, indexes, and modifies the application state through web requests (generally through HTTP(s)) by the frontend.
+A design pattern for such an app would involve a client-side, or "frontend", designed to run in the browser, usually in JavaScript. This frontend would interact with a server-side component, a "backend", such that the backend queries, indexes, and modifies the application state in response to web requests (generally through HTTP(s)) from the frontend.
 
 This project pursues a CLI instead for a simple reason: web servers are difficult to start writing in a programming language, particularly a new one. Furthermore, the user experience is not too degraded (especially if the user enjoys the commandline).
 
@@ -24,7 +24,7 @@ We also recommend the [cargo-edit](https://docs.rs/cargo-edit/0.6.0/cargo_edit/)
 
 The clap-rs crate provides numerous ways to specify the procedure for a CLI; at time of writing, our options include native Rust objects, macros supplied with the package itself, and a separate YAML file.
 
-todo-cli must support, at minimum, the CRUD (CReate Update Delete) API. Thus, the core logic we design next week should be based on some kind of data type that can tell us which instruction to process. Fortunately, we can do this rather simply with an [enum](https://doc.rust-lang.org/stable/rust-by-example/custom_types/enum.html) type. If you want to know more about where these come from see our [aside on sum types](general-asides#aside-sum-types).
+todo-cli must support, at minimum, the CRUD (Create Read Update Delete) API. Thus, the core logic we design next week should be based on some kind of data type that can tell us which instruction to process. Fortunately, we can do this rather simply with an [enum](https://doc.rust-lang.org/stable/rust-by-example/custom_types/enum.html) type. If you want to know more about where these come from see our [aside on sum types](general-asides#aside-sum-types).
 
 ```rust
 pub enum Instruction {
@@ -121,7 +121,7 @@ let matches = clap::App("todo-cli")
 
 The `modify` and `print` operations are left as an exercise to the reader. Note that the pattern above is a universal design pattern -- here's a [brief aside](general-asides#aside-the-builder-pattern).
 
-Finally, we address the logic required to query `matches` and return our `Instruction`. Fortunately, this is the most intuitive part: we need only a branch (an if-statement) for each enumerated case of `Instruction`.
+Finally, we address the logic required to query `matches` and return our `Instruction`. Fortunately, this is the most intuitive part: we need only a branch (an if-statement) for each subcommand (case of `Instruction`).
 
 ```rust
 fn parse() -> Option<Instruction> {
@@ -154,11 +154,11 @@ fn parse() -> Option<Instruction> {
 }
 ```
 
-The above code is a complete parser the `add` and `rm` options; extending it to support `modify` and `print` is left as an exercise to the reader. If the uses of `let`, especially an `if let` are new to you, [here's an aside](rust-asides#aside-bindings).
+The above code is a complete parser for the `add` and `rm` options; extending it to support `modify` and `print` is left as an exercise to the reader. If the uses of `let`, especially an `if let` are new to you, [here's an aside](rust-asides#aside-bindings).
 
 ## Step 3: Testing
 
-Generally, it is a good practice to supply unit-tests using Rust's [automated testing support](https://doc.rust-lang.org/book/ch11-00-testing.html). However, `parse` should not need this because most of its behavior is produced directly from the clap-rs documentation. Nonetheless, we will be writing automated tests in Week 2.
+Generally, it is a good practice to supply unit-tests using Rust's [automated testing support](https://doc.rust-lang.org/book/ch11-00-testing.html). However, `parse` should not need this because most of its behavior is produced directly from the clap-rs documentation. We will be writing automated tests in Week 2.
 
 If you'd like, `cargo build` your app to make sure you didn't make any mistakes. `cargo run` with some flags to see if you can parse instructions properly and see what `clap` has made for you.
 
@@ -168,6 +168,6 @@ In this week's tutorial, we learned about Rust's design principles and type syst
 
 Why did the open-source community decide that this was a necessity when they built Rust? What makes it a competitive language relative to its predecessors?
 
-For that matter, who /are/ Rust's predecessors? Some would consider the target runtime and argue that Rust was designed as a safer version of C, while others would consider the type system and argue that it's supposed to be a faster Haskell. A third subset might even see Rust as a successor to Python or JavaScript. Are any of them /objectively/ right or wrong? Or will Rust continue to defy our attempts to classify it as the successor to any one particular language?
+For that matter, who _are_ Rust's predecessors? Some would consider the target runtime and argue that Rust was designed as a safer version of C or C++, while others would consider the type system and argue that it's supposed to be a faster and more boardly usable Haskell. A third subset might even see Rust as a successor to Python or JavaScript. Are any of them _objectively_ right or wrong? Or will Rust continue to defy our attempts to classify it as the successor to any one particular language?
 
 Also, will this go a week without name-dropping catagory theory? How deeply nested will the asides be?
